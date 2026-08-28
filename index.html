@@ -4,13 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Uma landing page clara, rápida e responsiva para apresentar seu app e incentivar novos cadastros." />
-  <meta name="theme-color" content="#0a0f1f" />
+  <meta name="theme-color" content="#080d19" />
   <title>Seu app — Menos atrito. Mais do que importa.</title>
   <style>
     :root {
       color-scheme: dark;
       --bg: #080d19;
-      --bg-soft: #0d1425;
       --surface: rgba(18, 27, 47, 0.74);
       --surface-strong: #121b2f;
       --text: #f7f8fb;
@@ -25,13 +24,8 @@
       --max: 1160px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -46,10 +40,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin-top: 0; }
 
     .skip-link {
       position: fixed;
@@ -64,20 +56,13 @@
       transition: transform 160ms ease;
     }
 
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .container {
-      width: min(calc(100% - 40px), var(--max));
-      margin-inline: auto;
-    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
 
     .site-header {
       position: sticky;
       top: 0;
       z-index: 10;
-      border-bottom: 1px solid transparent;
       background: rgba(8, 13, 25, 0.72);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -120,9 +105,7 @@
       font-size: 0.94rem;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .button {
       min-height: 46px;
@@ -135,10 +118,12 @@
       border-radius: 999px;
       background: var(--accent);
       color: var(--accent-ink);
+      font: inherit;
       font-weight: 760;
       letter-spacing: -0.01em;
       box-shadow: 0 10px 30px rgba(80, 205, 143, 0.16);
       transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+      cursor: pointer;
     }
 
     .button:hover {
@@ -161,14 +146,18 @@
       box-shadow: none;
     }
 
-    .button-secondary:hover {
-      background: rgba(255, 255, 255, 0.055);
+    .button-secondary:hover { background: rgba(255, 255, 255, 0.055); box-shadow: none; }
+
+    .button:disabled {
+      transform: none;
+      background: rgba(158, 240, 199, 0.1);
+      color: #8fa99d;
+      border-color: rgba(158, 240, 199, 0.12);
       box-shadow: none;
+      cursor: not-allowed;
     }
 
-    .hero {
-      padding: clamp(78px, 10vw, 132px) 0 88px;
-    }
+    .hero { padding: clamp(78px, 10vw, 132px) 0 88px; }
 
     .hero-grid {
       display: grid;
@@ -198,13 +187,6 @@
       box-shadow: 0 0 0 6px rgba(158, 240, 199, 0.1);
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
     h1 {
       max-width: 760px;
       margin-bottom: 24px;
@@ -221,17 +203,8 @@
       font-size: clamp(1.05rem, 1.7vw, 1.22rem);
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-note {
-      margin-top: 19px;
-      color: #7f8ca5;
-      font-size: 0.88rem;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 19px; color: #7f8ca5; font-size: 0.88rem; }
 
     .product-frame {
       position: relative;
@@ -263,155 +236,33 @@
       overflow: hidden;
     }
 
-    .ui-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
+    .ui-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .ui-dots { display: flex; gap: 7px; }
+    .ui-dots span { width: 8px; height: 8px; border-radius: 50%; background: #4c5870; }
+    .ui-pill { width: 84px; height: 27px; border-radius: 999px; background: rgba(158, 240, 199, 0.12); border: 1px solid rgba(158, 240, 199, 0.2); }
+    .ui-content { padding-top: 30px; }
+    .ui-kicker { width: 36%; height: 10px; margin-bottom: 16px; border-radius: 999px; background: #263149; }
+    .ui-title { width: 76%; height: 26px; margin-bottom: 34px; border-radius: 8px; background: #f0f4fb; }
+    .ui-card { padding: 21px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(158,240,199,0.08), rgba(255,255,255,0.02)); }
+    .ui-card + .ui-card { margin-top: 12px; }
+    .ui-row { display: flex; align-items: center; gap: 14px; }
+    .ui-icon { width: 38px; height: 38px; flex: 0 0 auto; border-radius: 12px; background: var(--accent); }
+    .ui-lines { flex: 1; }
+    .ui-line { width: 78%; height: 9px; border-radius: 999px; background: #d7dfec; }
+    .ui-line.small { width: 48%; margin-top: 9px; background: #46536a; }
 
-    .ui-dots {
-      display: flex;
-      gap: 7px;
-    }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .metric { min-height: 88px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.025); }
+    .metric strong, .metric span { display: block; }
+    .metric strong { margin-bottom: 5px; font-size: 1.12rem; }
+    .metric span { color: #75829a; font-size: 0.72rem; }
 
-    .ui-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4c5870;
-    }
+    .section { padding: 96px 0; }
+    .section-header { max-width: 740px; margin-bottom: 48px; }
+    .section-header h2 { margin-bottom: 18px; font-size: clamp(2.25rem, 4.5vw, 4.4rem); line-height: 1.02; letter-spacing: -0.055em; }
+    .section-header p { max-width: 620px; margin-bottom: 0; color: var(--muted); font-size: 1.06rem; }
 
-    .ui-pill {
-      width: 84px;
-      height: 27px;
-      border-radius: 999px;
-      background: rgba(158, 240, 199, 0.12);
-      border: 1px solid rgba(158, 240, 199, 0.2);
-    }
-
-    .ui-content {
-      padding-top: 30px;
-    }
-
-    .ui-kicker {
-      width: 36%;
-      height: 10px;
-      margin-bottom: 16px;
-      border-radius: 999px;
-      background: #263149;
-    }
-
-    .ui-title {
-      width: 76%;
-      height: 26px;
-      margin-bottom: 34px;
-      border-radius: 8px;
-      background: #f0f4fb;
-    }
-
-    .ui-card {
-      padding: 21px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(158,240,199,0.08), rgba(255,255,255,0.02));
-    }
-
-    .ui-card + .ui-card {
-      margin-top: 12px;
-    }
-
-    .ui-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .ui-icon {
-      width: 38px;
-      height: 38px;
-      flex: 0 0 auto;
-      border-radius: 12px;
-      background: var(--accent);
-    }
-
-    .ui-lines {
-      flex: 1;
-    }
-
-    .ui-line {
-      width: 78%;
-      height: 9px;
-      border-radius: 999px;
-      background: #d7dfec;
-    }
-
-    .ui-line.small {
-      width: 48%;
-      margin-top: 9px;
-      background: #46536a;
-    }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .metric {
-      min-height: 88px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.025);
-    }
-
-    .metric strong,
-    .metric span {
-      display: block;
-    }
-
-    .metric strong {
-      margin-bottom: 5px;
-      font-size: 1.12rem;
-    }
-
-    .metric span {
-      color: #75829a;
-      font-size: 0.72rem;
-    }
-
-    .section {
-      padding: 96px 0;
-    }
-
-    .section-header {
-      max-width: 740px;
-      margin-bottom: 48px;
-    }
-
-    .section-header h2 {
-      margin-bottom: 18px;
-      font-size: clamp(2.25rem, 4.5vw, 4.4rem);
-      line-height: 1.02;
-      letter-spacing: -0.055em;
-    }
-
-    .section-header p {
-      max-width: 620px;
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 1.06rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
+    .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
     .feature-card {
       min-height: 300px;
@@ -426,49 +277,13 @@
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
     }
 
-    .feature-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(158, 240, 199, 0.24);
-      background: rgba(22, 33, 57, 0.88);
-    }
+    .feature-card:hover { transform: translateY(-5px); border-color: rgba(158, 240, 199, 0.24); background: rgba(22, 33, 57, 0.88); }
+    .feature-number { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: rgba(158, 240, 199, 0.1); color: var(--accent); border: 1px solid rgba(158, 240, 199, 0.15); font-size: 0.82rem; font-weight: 800; }
+    .feature-card h3 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: -0.025em; }
+    .feature-card p { margin-bottom: 0; color: var(--muted); }
 
-    .feature-number {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: rgba(158, 240, 199, 0.1);
-      color: var(--accent);
-      border: 1px solid rgba(158, 240, 199, 0.15);
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .feature-card h3 {
-      margin: 0 0 12px;
-      font-size: 1.35rem;
-      letter-spacing: -0.025em;
-    }
-
-    .feature-card p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .value-strip {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .quote-card,
-    .detail-card {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
+    .value-strip { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 18px; align-items: stretch; }
+    .quote-card, .detail-card { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 
     .quote-card {
       min-height: 430px;
@@ -480,73 +295,17 @@
       color: var(--accent-ink);
     }
 
-    .quote-card blockquote {
-      margin: 0;
-      max-width: 520px;
-      font-size: clamp(2rem, 4vw, 3.65rem);
-      line-height: 1.02;
-      letter-spacing: -0.05em;
-      font-weight: 760;
-    }
+    .quote-card blockquote { margin: 0; max-width: 520px; font-size: clamp(2rem, 4vw, 3.65rem); line-height: 1.02; letter-spacing: -0.05em; font-weight: 760; }
+    .quote-card p { margin-bottom: 0; font-size: 0.92rem; font-weight: 750; opacity: 0.72; }
 
-    .quote-card p {
-      margin-bottom: 0;
-      font-size: 0.92rem;
-      font-weight: 750;
-      opacity: 0.72;
-    }
+    .detail-card { padding: clamp(30px, 5vw, 52px); background: linear-gradient(155deg, rgba(25,38,65,0.9), rgba(12,19,34,0.95)); }
+    .detail-card h3 { max-width: 520px; margin-bottom: 18px; font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1.04; letter-spacing: -0.045em; }
+    .detail-card > p { max-width: 560px; color: var(--muted); }
+    .detail-list { margin: 36px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+    .detail-list li { min-height: 52px; display: flex; align-items: center; gap: 13px; padding: 12px 0; border-bottom: 1px solid var(--line); color: #dce3ef; }
+    .check { width: 26px; height: 26px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: rgba(158, 240, 199, 0.11); color: var(--accent); font-weight: 900; }
 
-    .detail-card {
-      padding: clamp(30px, 5vw, 52px);
-      background: linear-gradient(155deg, rgba(25,38,65,0.9), rgba(12,19,34,0.95));
-    }
-
-    .detail-card h3 {
-      max-width: 520px;
-      margin-bottom: 18px;
-      font-size: clamp(2rem, 3.5vw, 3.2rem);
-      line-height: 1.04;
-      letter-spacing: -0.045em;
-    }
-
-    .detail-card > p {
-      max-width: 560px;
-      color: var(--muted);
-    }
-
-    .detail-list {
-      margin: 36px 0 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 16px;
-    }
-
-    .detail-list li {
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      color: #dce3ef;
-    }
-
-    .check {
-      width: 26px;
-      height: 26px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: rgba(158, 240, 199, 0.11);
-      color: var(--accent);
-      font-weight: 900;
-    }
-
-    .cta {
-      padding: 40px 0 110px;
-    }
+    .cta { padding: 40px 0 110px; }
 
     .cta-panel {
       position: relative;
@@ -558,9 +317,7 @@
       gap: 32px;
       border: 1px solid rgba(158, 240, 199, 0.18);
       border-radius: 32px;
-      background:
-        radial-gradient(circle at 82% 10%, rgba(158,240,199,0.14), transparent 22rem),
-        var(--surface-strong);
+      background: radial-gradient(circle at 82% 10%, rgba(158,240,199,0.14), transparent 22rem), var(--surface-strong);
       box-shadow: var(--shadow);
     }
 
@@ -576,181 +333,50 @@
       pointer-events: none;
     }
 
-    .cta-copy {
-      position: relative;
-      z-index: 1;
-      max-width: 700px;
-    }
+    .cta-copy { position: relative; z-index: 1; max-width: 700px; }
+    .cta-copy h2 { margin-bottom: 16px; font-size: clamp(2.45rem, 5vw, 5rem); line-height: 0.98; letter-spacing: -0.06em; }
+    .cta-copy p { max-width: 580px; margin-bottom: 0; color: var(--muted); font-size: 1.05rem; }
+    .cta-panel .button { position: relative; z-index: 1; flex: 0 0 auto; }
 
-    .cta-copy h2 {
-      margin-bottom: 16px;
-      font-size: clamp(2.45rem, 5vw, 5rem);
-      line-height: 0.98;
-      letter-spacing: -0.06em;
-    }
-
-    .cta-copy p {
-      max-width: 580px;
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .cta-panel .button {
-      position: relative;
-      z-index: 1;
-      flex: 0 0 auto;
-    }
-
-    footer {
-      padding: 28px 0 42px;
-      border-top: 1px solid var(--line);
-      color: #748198;
-      font-size: 0.86rem;
-    }
-
-    .footer-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
+    footer { padding: 28px 0 42px; border-top: 1px solid var(--line); color: #748198; font-size: 0.86rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 
     @media (max-width: 920px) {
-      .nav-links a:not(.button) {
-        display: none;
-      }
-
-      .hero-grid,
-      .value-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
-        gap: 58px;
-      }
-
-      .product-frame {
-        width: min(100%, 620px);
-        margin-inline: auto;
-        transform: none;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .feature-card:last-child {
-        grid-column: 1 / -1;
-      }
-
-      .cta-panel {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+      .nav-links a:not(.button) { display: none; }
+      .hero-grid, .value-strip { grid-template-columns: 1fr; }
+      .hero-grid { gap: 58px; }
+      .product-frame { width: min(100%, 620px); margin-inline: auto; transform: none; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .feature-card:last-child { grid-column: 1 / -1; }
+      .cta-panel { align-items: flex-start; flex-direction: column; }
     }
 
     @media (max-width: 640px) {
-      .container {
-        width: min(calc(100% - 28px), var(--max));
-      }
-
-      .nav {
-        min-height: 68px;
-      }
-
-      .nav-links {
-        gap: 10px;
-      }
-
-      .nav-links .button {
-        min-height: 42px;
-        padding-inline: 15px;
-        font-size: 0.9rem;
-      }
-
-      .hero {
-        padding-top: 64px;
-        padding-bottom: 68px;
-      }
-
-      h1 {
-        font-size: clamp(3rem, 15vw, 4.6rem);
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .hero-actions .button {
-        width: 100%;
-      }
-
-      .product-frame {
-        padding: 10px;
-        border-radius: 26px;
-      }
-
-      .product-ui {
-        min-height: 420px;
-        padding: 15px;
-      }
-
-      .metrics {
-        grid-template-columns: 1fr;
-      }
-
-      .metric {
-        min-height: 70px;
-      }
-
-      .section {
-        padding: 72px 0;
-      }
-
-      .section-header {
-        margin-bottom: 32px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .feature-card,
-      .feature-card:last-child {
-        grid-column: auto;
-        min-height: 250px;
-      }
-
-      .quote-card {
-        min-height: 360px;
-      }
-
-      .cta {
-        padding-bottom: 84px;
-      }
-
-      .cta-panel {
-        border-radius: 24px;
-      }
-
-      .cta-panel .button {
-        width: 100%;
-      }
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 10px; }
+      .nav-links .button { min-height: 42px; padding-inline: 15px; font-size: 0.9rem; }
+      .hero { padding-top: 64px; padding-bottom: 68px; }
+      h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .product-frame { padding: 10px; border-radius: 26px; }
+      .product-ui { min-height: 420px; padding: 15px; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric { min-height: 70px; }
+      .section { padding: 72px 0; }
+      .section-header { margin-bottom: 32px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-card, .feature-card:last-child { grid-column: auto; min-height: 250px; }
+      .quote-card { min-height: 360px; }
+      .cta { padding-bottom: 84px; }
+      .cta-panel { border-radius: 24px; }
+      .cta-panel .button { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
@@ -758,7 +384,7 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="container nav" aria-label="Navegação principal">
+    <div class="container nav">
       <a class="brand" href="#top" aria-label="Página inicial">
         <span class="brand-mark" aria-hidden="true">S</span>
         <span>Seu app</span>
@@ -796,22 +422,10 @@
               <div class="ui-kicker"></div>
               <div class="ui-title"></div>
               <div class="ui-card">
-                <div class="ui-row">
-                  <div class="ui-icon"></div>
-                  <div class="ui-lines">
-                    <div class="ui-line"></div>
-                    <div class="ui-line small"></div>
-                  </div>
-                </div>
+                <div class="ui-row"><div class="ui-icon"></div><div class="ui-lines"><div class="ui-line"></div><div class="ui-line small"></div></div></div>
               </div>
               <div class="ui-card">
-                <div class="ui-row">
-                  <div class="ui-icon"></div>
-                  <div class="ui-lines">
-                    <div class="ui-line"></div>
-                    <div class="ui-line small"></div>
-                  </div>
-                </div>
+                <div class="ui-row"><div class="ui-icon"></div><div class="ui-lines"><div class="ui-line"></div><div class="ui-line small"></div></div></div>
               </div>
               <div class="metrics">
                 <div class="metric"><strong>01</strong><span>Visão clara</span></div>
@@ -835,26 +449,15 @@
         <div class="features-grid">
           <article class="feature-card">
             <div class="feature-number" aria-hidden="true">01</div>
-            <div>
-              <h3>Interface intuitiva</h3>
-              <p>Hierarquia visual clara e ações fáceis de encontrar, para você avançar sem perder tempo procurando controles.</p>
-            </div>
+            <div><h3>Interface intuitiva</h3><p>Hierarquia visual clara e ações fáceis de encontrar, para você avançar sem perder tempo procurando controles.</p></div>
           </article>
-
           <article class="feature-card">
             <div class="feature-number" aria-hidden="true">02</div>
-            <div>
-              <h3>Rápido em qualquer tela</h3>
-              <p>Uma experiência adaptativa que preserva legibilidade, ritmo e áreas de toque em desktop, tablet e celular.</p>
-            </div>
+            <div><h3>Rápido em qualquer tela</h3><p>Uma experiência adaptativa que preserva legibilidade, ritmo e áreas de toque em desktop, tablet e celular.</p></div>
           </article>
-
           <article class="feature-card">
             <div class="feature-number" aria-hidden="true">03</div>
-            <div>
-              <h3>Seu progresso em foco</h3>
-              <p>Informações importantes ganham destaque, enquanto o que é secundário permanece acessível sem poluir a interface.</p>
-            </div>
+            <div><h3>Seu progresso em foco</h3><p>Informações importantes ganham destaque, enquanto o que é secundário permanece acessível sem poluir a interface.</p></div>
           </article>
         </div>
       </div>
@@ -886,9 +489,9 @@
           <div class="cta-copy">
             <p class="eyebrow">Cadastro</p>
             <h2 id="cta-title">Pronto para começar?</h2>
-            <p>Use este ponto como entrada para o fluxo de cadastro do produto quando a rota ou integração estiver disponível.</p>
+            <p>O cadastro ainda não está conectado. Esta entrada já está preparada para receber o fluxo real de criação de conta do produto.</p>
           </div>
-          <a class="button" href="#top" aria-label="Voltar ao início da página">Cadastrar <span aria-hidden="true">↗</span></a>
+          <button class="button" type="button" disabled>Cadastro em breve</button>
         </div>
       </div>
     </section>
